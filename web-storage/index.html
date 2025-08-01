@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEB STORAGE</title>
+
+    <style>
+        .dark-mode {
+            background-color: #222;
+            color: #fff;
+        }
+
+        div {
+            margin-top: 80px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            margin: 5px;
+            transition: opacity 1.5s ease;
+        }
+
+        a:hover {
+            opacity: 0.7;
+            background-color: aliceblue;
+            color: #222;
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Halo Saya Ardiansyah</h1>
+    <div>
+        <a href="" onclick="gantiNama()">Ganti Nama</a>
+        <a href="" onclick="hapusNama()">Hapus Nama</a>
+        <a href="" class="toogle">Dark Mode</a>
+        <a href="" onclick="hapusStorage()">Hapus Storage</a>
+    </div>
+
+    <script>
+        const judul = document.querySelector('h1');
+
+        // localStorage
+        let nama = localStorage.getItem('name');
+        if (!nama) {
+            nama = prompt('masukan nama anda:');
+            localStorage.setItem('name', nama);
+        }
+
+        judul.innerHTML = `Halo, ${nama}!`;
+
+        // Ganti Nama
+        const gantiNama = (e) => {
+            nama = prompt('masukan nama baru anda:');
+            localStorage.setItem('name', nama);
+            e.preventDefault();
+        }
+
+        // hapus nama 
+        const hapusNama = (e) => {
+            localStorage.removeItem('name');
+            e.preventDefault();
+        }
+
+        // hapus storage
+        const hapusStorage = (e) => {
+            localStorage.clear();
+            e.preventDefault();
+        }
+
+
+        // Toogle
+        const toogle = document.querySelector('.toogle');
+        let tema = localStorage.getItem('tema');
+
+        if(!tema) {
+            localStorage.setItem('tema', 'light');
+        }
+
+        const darkMode = () => {
+            document.body.classList.add('dark-mode');
+            toogle.innerHTML = 'Light Mode';
+            localStorage.setItem('tema', 'dark');
+        }
+        const lightMode = () => {
+            document.body.classList.remove('dark-mode');
+            toogle.innerHTML = 'Dark Mode';
+            localStorage.setItem('tema', 'light');
+        }
+
+        if(tema === 'dark') {
+            darkMode();
+        }
+
+        toogle.addEventListener('click', function(e) {
+            tema = localStorage.getItem('tema');
+            if(tema === 'light') {
+                darkMode();
+            } else {
+                lightMode();
+            }
+
+            e.preventDefault();
+        });
+
+    </script>
+</body>
+</html>

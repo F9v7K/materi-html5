@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG</title>
+
+    <style>
+        body {
+            min-height: 1000px;
+        }
+
+        .satu {
+            background-color: #ddd;
+            width: 300px;
+            height: 300px;
+        }
+
+        svg {
+            display: block;
+            margin: 20px;
+            background-color: #eee;
+        }
+
+        .kotak1 {
+            width: 100px;
+            height: 100px;
+            fill: salmon;
+            x: 150;
+            y: 150;
+        }
+
+        .bintang {
+            background-color: transparent;
+            animation: putar 3s linear infinite;
+            transform-origin: center;
+        }
+        @keyframes putar {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <svg class="satu" viewBox="50 50 300 300">
+        <rect class="kotak1"/>
+    </svg>
+
+    <svg width="150" height="150">
+        <rect width="100" height="100" fill="lightblue"/>
+        <circle r="50" cx="50" cy="50" fill="salmon"/>
+        <rect width="70" height="70" x="15" y="15" fill="#333"/>
+    </svg>
+
+    <svg>
+        <path fill="none" stroke="black"
+        d="M 60,10 L 110,90 H 10 L 60,10"/>
+
+        <path fill="none" stroke="black"
+        d="m 170,10 l 50,80 h -100 l 50,-80"/>
+    </svg>
+
+    <!-- 
+        SVG RESOURCE
+        1. blobmaker.app
+        2. shapedivider.app
+        3. svgrepo.com
+        4.simpleicons.org
+    -->
+
+   <svg width="275" height="275" viewBox="0 0 1636 1356" fill="none" xmlns="http://www.w3.org/2000/svg" class="bintang">
+        <g filter="url(#filter0_d_2_3)">
+            <path d="M809 0L999.837 511.327H1617.4L1117.78 827.345L1308.62 1338.67L809 1022.65L309.383 1338.67L500.219 827.345L0.60199 511.327H618.163L809 0Z" fill="#0E51D9"/>
+            <path d="M997.495 512.201L998.102 513.827H1608.77L1116.44 825.232L1114.73 826.317L1115.44 828.22L1303.68 1332.59L810.336 1020.54L809 1019.7L807.664 1020.54L314.32 1332.59L502.562 828.22L503.271 826.317L501.556 825.232L9.23047 513.827H619.898L620.505 512.201L809 7.14844L997.495 512.201Z" stroke="#070707" stroke-width="5"/>
+        </g>
+        <defs>
+            <filter id="filter0_d_2_3" x="0.60199" y="0" width="1634.8" height="1355.67" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+                <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+                <feOffset dx="10" dy="9"/>
+                <feGaussianBlur stdDeviation="4"/>
+                <feComposite in2="hardAlpha" operator="out"/>
+                <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/>
+                <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2_3"/>
+                <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_2_3" result="shape"/>
+            </filter>
+        </defs>
+</svg>
+
+
+
+
+</body>
+</html>

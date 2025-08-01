@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+
+        }
+        h1 {
+            text-align: center;
+        }
+        #figure-img {
+            width: 100vw;
+            text-align: center;
+        }
+        #figure-img > figure > img  {
+            width: 60%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+        #picture {
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            align-items: center;
+            font-size: 1.125em;
+            line-height: 1.6rem;
+            padding: 2em;
+            color: #333;
+        }
+        #picture > .container {
+            display: grid;
+            grid-gap: 2em;
+            align-items: center;
+        }
+        #picture > img {
+            max-width: 100%;
+            height: auto    ;
+        }
+        @media only screen and (min-width: 960px) {
+            #picture > .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+     <h1>Image Element</h1>
+     <br><hr>
+    <section id="figure-img">
+        <h2>Figure Image</h2>
+        <p>Figure image, (semantik) yang berfungi untuk memberi pemaknaan pada suatu konten gambar yang berisi penjelasan. Jadi gambar yang ditampilkan mengandung arti atau makna yang ingin disampaikan atau diterangkan. Berikut contohnya:</p>
+<br>
+        <figure>
+            <img src="../img/pexels-arthurbrognoli-2260933.jpg" alt="petani-madu" title="Pemanen-Madu-Murni">
+            <figcaption>Gambar diatas merupakan suatu proses pengambilan sari-sari madu hasil dari produksi lebah. Proses tersebut harus dilakukan oleh orang yang berpenglaman, karena jika orang awam yang melakukan prosesnya tanpa pendampingan bisa menyebabkan kecelakaan kerja, walau mungkin sebagian orang menganggap itu hal yang sepele
+            </figcaption>
+        </figure>
+    </section>
+<hr>
+    <section id="picture">
+        <div class="container">
+            <div class="text">
+                <h1>Picture</h1>
+                <p>Picture mempermudah developer untuk membuat konten bergambar yang responsive saat diakses oleh user. Lorem ipsum, dolor sit amet consectetur adipisicing elit. Mollitia accusamus doloremque quo veniam voluptate corporis recusandae sapiente quia, ullam tenetur. Eius delectus nam nobis qui inventore tempore recusandae molestias voluptate!</p>
+            </div>
+            <picture>
+                <source media="(min-width: 900px)" src="../img/pexels-arthurbrognoli-2260933.jpg" sizes="50%">
+                <img src="../img/pexels-arthurbrognoli-2260933.jpg" alt="pemanen-madu" width="300px"  height="auto">
+            </picture>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORM-VALIDATION</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        label {
+            display: block;
+        }
+        div {
+            margin: 10px;
+        }
+       
+        input:invalid,
+        input:required:invalid {
+            border: none;
+            outline: 2px solid red;
+            border-radius: 2px;
+        }
+
+        input:valid,
+        inpput:required {
+            border: 1px solid black;
+            outline: inherit;
+            border-radius: inherit;
+        }
+
+    </style>
+</head>
+<body>
+    
+    <form action="" method="post" autocomplete="off">
+        <div>
+            <label for="nama">Masukan Nama</label>
+            <input type="text" name="nama" id="nama" autofocus required minlength="2" oninvalid="this.setCustomValidity('Mohon Isi Dengan Benar!')" oninput="this.setCustomValidity('')">
+        </div>
+        <div>
+            <label for="email">Masukan Email</label>
+            <input type="email" name="email" id="email" required>
+        </div>
+        <div>
+            <label for="nohp">Masukan No HP</label>
+            <input type="tel" name="nohp" id="nohp">
+        </div>
+        <div>
+            <label for="website">Masukan URL Website</label>
+            <input type="url" name="website" id="website">
+        </div>
+        <div>
+            <label for="angka">Masukan Umur</label>
+            <input type="number" name="angka" id="angka" required min="5" max="40">
+        <div>
+            <label for="slider">Masukan Rasio Angka</label>
+            <span class="awal"></span>
+            <input type="range" name="slider" id="slider" min="0" max="100">
+            <span class="akhir"></span>
+        </div>
+        <div>
+            <label for="tanggal">Masukan tanggal</label>
+            <input type="date" name="tanggal" id="tanggal">
+        </div>
+        <div>
+            <label for="warna">Masukan Warna</label>
+            <input type="color" name="warna" id="warna">
+            <span class="hexa"></span>
+        </div>
+        <div>
+            <button type="submit">Kirim Data</button>
+        </div>
+    </form>
+
+    <script>
+        // input slider
+        const slider = document.querySelector('#slider');
+        const awal = document.querySelector('.awal');
+        const akhir = document.querySelector('.akhir');
+        awal.innerHTML = slider.min;
+        akhir.innerHTML = slider.value;
+        slider.addEventListener('input', function () {
+            akhir.innerHTML = slider.value;
+        })
+
+        // warna hexa
+        const warna = document.querySelector('#warna');
+        const hexa = document.querySelector('.hexa');
+
+        hexa.innerHTML = warna.value;
+        warna.addEventListener('input', function () {
+            hexa.innerHTML = warna.value;
+            hexa.style.color = warna.value;
+        })
+
+
+
+    </script>
+
+</body>
+</html>
